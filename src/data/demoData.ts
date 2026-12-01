@@ -18,8 +18,8 @@ export const EMPTY_STATE: AppState = {
     address: 'Endereço do escritório',
     theme: 'light',
     gsapIntensity: 'padrao',
-    userName: 'Dra. Helena',
-    userInitials: 'DH',
+    userName: 'Robson',
+    userInitials: 'RB',
   },
   clients: [],
   cnisAnalyses: [],
@@ -95,8 +95,8 @@ export const DEMO_STATE: AppState = {
     address: 'Av. Paulista, 1374 · Conj. 1102 — Bela Vista, São Paulo/SP',
     theme: 'light',
     gsapIntensity: 'padrao',
-    userName: 'Dra. Helena',
-    userInitials: 'DH',
+    userName: 'Robson',
+    userInitials: 'RB',
   },
   clients: [
     {

@@ -35,7 +35,7 @@ export function ConfiguracoesPage({ activeTab, onSelectTab }: Props) {
       notify('Informe a Base URL da Evolution API primeiro.', 'error')
       return
     }
-    setInstancesList(['prevora-principal', 'atendimento-inss-02'])
+    setInstancesList(['rcs-previ-principal', 'atendimento-inss-02'])
     notify('Instâncias listadas em modo somente leitura!')
   }
 
@@ -169,7 +169,7 @@ export function ConfiguracoesPage({ activeTab, onSelectTab }: Props) {
           <div>
             <h2 className="text-sm font-bold">Integração Evolution API (v2 / v1)</h2>
             <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
-              Informe a Base URL e API Key Global do seu servidor Evolution API. O Prevora apenas lista e seleciona instâncias existentes (sem criar, editar ou excluir instâncias).
+              Informe a Base URL e API Key Global do seu servidor Evolution API. O RCS Previ apenas lista e seleciona instâncias existentes (sem criar, editar ou excluir instâncias).
             </p>
           </div>
 

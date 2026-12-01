@@ -6,10 +6,10 @@ export function GuiaPage({ onNavigate }: { onNavigate: (s: NavSection) => void }
     <div className="space-y-6 max-w-5xl">
       <div className="card-surface p-6 space-y-2">
         <span className="px-2.5 py-1 rounded-full bg-[#eef4ff] text-[#1d5be6] text-[11px] font-bold">
-          Prevora · Guia Interativo
+          RCS Previ · Guia Interativo
         </span>
         <h1 className="text-2xl font-bold tracking-tight pt-1">
-          Domine todo o fluxo do seu escritório previdenciário no Prevora
+          Domine todo o fluxo do seu escritório previdenciário no RCS Previ
         </h1>
         <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
           Este guia rápido apresenta cada módulo real da plataforma: desde o primeiro cadastro de segurado e análise de extrato CNIS até a automação WhatsApp IA de 5 nós (Evolution API + OpenAI), servidor SMTP próprio e recebimento de honorários via PIX oficial do Mercado Pago.

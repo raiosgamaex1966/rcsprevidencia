@@ -71,7 +71,7 @@ export function Sidebar({
             </div>
             {!collapsed && (
               <div className="min-w-0">
-                <p className="text-[14px] font-bold leading-tight truncate">Prevora</p>
+                <p className="text-[14px] font-bold leading-tight truncate">RCS Previ</p>
                 <p className="text-[11px] text-[var(--text-secondary)] truncate">
                   {state.office.name}
                 </p>

@@ -41,7 +41,7 @@ export function LoginView() {
             <Scale className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight">Prevora</h1>
+            <h1 className="text-xl font-bold tracking-tight">RCS Previ</h1>
             <p className="text-xs text-[var(--text-secondary)]">
               CRM Previdenciário · INSS + WhatsApp IA + PIX Real
             </p>

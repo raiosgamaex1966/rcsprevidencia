@@ -3,7 +3,7 @@ import type { AppState, ThemeMode, GsapIntensity } from '../types'
 import { DEMO_STATE, EMPTY_STATE } from '../data/demoData'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 
-const STORAGE_KEY = 'prevora_crm_state_v1'
+const STORAGE_KEY = 'rcs_previ_crm_state_v1'
 
 interface ToastMessage {
   id: string
