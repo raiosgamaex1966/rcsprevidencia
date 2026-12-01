@@ -539,7 +539,7 @@ export function WhatsappIaPage({ activeTab, onSelectTab }: Props) {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <label className="block font-medium mb-1">Selecionar Segurado</label>
                 <select

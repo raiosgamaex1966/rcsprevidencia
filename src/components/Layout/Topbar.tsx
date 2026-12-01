@@ -1,4 +1,4 @@
-import { Search, Moon, Sun, Settings, HelpCircle, Bell, Plus, LogOut } from 'lucide-react'
+import { Search, Moon, Sun, Settings, HelpCircle, Bell, Plus, LogOut, Menu, Scale } from 'lucide-react'
 import type { NavSection } from '../../types'
 import { useApp } from '../../context/AppContext'
 
@@ -7,6 +7,7 @@ interface TopbarProps {
   onNavigate: (section: NavSection) => void
   onOpenSearch: () => void
   onQuickNew: () => void
+  onOpenMobileMenu: () => void
 }
 
 const TOP_TABS: { id: NavSection; label: string; badgeKey?: 'req' }[] = [
@@ -18,12 +19,28 @@ const TOP_TABS: { id: NavSection; label: string; badgeKey?: 'req' }[] = [
   { id: 'honorarios', label: 'Honorários & PIX' },
 ]
 
-export function Topbar({ activeSection, onNavigate, onOpenSearch, onQuickNew }: TopbarProps) {
+export function Topbar({ activeSection, onNavigate, onOpenSearch, onQuickNew, onOpenMobileMenu }: TopbarProps) {
   const { state, toggleTheme, logout } = useApp()
   const pendingReqCount = state.requirements.filter((r) => r.stage !== 'concedido').length
 
   return (
-    <header className="sticky top-0 z-20 px-6 py-3 bg-[var(--bg-app)]/85 backdrop-blur-md flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-20 px-4 sm:px-6 py-3 bg-[var(--bg-app)]/85 backdrop-blur-md flex items-center justify-between gap-2 sm:gap-4">
+      {/* Mobile Menu + Brand */}
+      <div className="flex lg:hidden items-center gap-2.5">
+        <button
+          onClick={onOpenMobileMenu}
+          aria-label="Abrir menu"
+          className="w-9 h-9 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-primary)] cursor-pointer"
+        >
+          <Menu className="w-4 h-4" />
+        </button>
+        <div className="flex items-center gap-1.5">
+          <div className="w-7 h-7 rounded-lg bg-[#1d5be6] text-white flex items-center justify-center">
+            <Scale className="w-4 h-4" />
+          </div>
+          <span className="text-sm font-bold tracking-tight">RCS Previ</span>
+        </div>
+      </div>
       {/* Center/Left Pill Nav */}
       <div className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] shadow-xs">
         {TOP_TABS.map((tab) => {
@@ -74,7 +91,7 @@ export function Topbar({ activeSection, onNavigate, onOpenSearch, onQuickNew }: 
         <button
           onClick={() => onNavigate('configuracoes')}
           title="Configurações"
-          className="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer"
+          className="hidden sm:flex w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer"
         >
           <Settings className="w-4 h-4" />
         </button>
@@ -82,7 +99,7 @@ export function Topbar({ activeSection, onNavigate, onOpenSearch, onQuickNew }: 
         <button
           onClick={() => onNavigate('guia')}
           title="Guia de Uso"
-          className="w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer"
+          className="hidden sm:flex w-9 h-9 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer"
         >
           <HelpCircle className="w-4 h-4" />
         </button>

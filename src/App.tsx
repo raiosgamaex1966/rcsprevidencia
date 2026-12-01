@@ -36,6 +36,7 @@ function AppContent() {
   const [waTab, setWaTab] = useState<WhatsappTab>('fluxo')
   const [configTab, setConfigTab] = useState<ConfigTab>('escritorio')
   const [searchOpen, setSearchOpen] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const mainRef = useRef<HTMLDivElement>(null)
 
   const navigate = (section: NavSection) => {
@@ -90,11 +91,13 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen flex bg-[var(--bg-app)] text-[var(--text-primary)]">
+    <div className="min-h-screen flex bg-[var(--bg-app)] text-[var(--text-primary)] overflow-x-hidden">
       <Sidebar
         activeSection={activeSection}
         reqTab={reqTab}
         waTab={waTab}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
         onNavigate={navigate}
         onSelectReqTab={setReqTab}
         onSelectWaTab={setWaTab}
@@ -105,6 +108,7 @@ function AppContent() {
           activeSection={activeSection}
           onNavigate={navigate}
           onOpenSearch={() => setSearchOpen(true)}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onQuickNew={() => {
             navigate('requerimentos')
             setReqTab('kanban')

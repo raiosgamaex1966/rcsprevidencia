@@ -238,7 +238,7 @@ export function CnisPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div>
               <label className="block text-[11px] text-[var(--text-secondary)] mb-1">Sexo</label>
               <select
